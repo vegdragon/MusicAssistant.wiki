@@ -9,5 +9,5 @@
 #### AudioQueueTools
 [AudioQueueTools](https://developer.apple.com/library/content/samplecode/AudioQueueTools/Introduction/Intro.html#//apple_ref/doc/uid/DTS10004380)
 
-#### iOS多线程编程之NSOperation和NSOperationQueue的使用
+#### How to update detected pitch to UI
 [iOS多线程编程之NSOperation和NSOperationQueue的使用](http://blog.csdn.net/totogo2010/article/details/8013316)
