@@ -27,3 +27,58 @@ RegisterCallBack(DataCallback)
 
 ### Wrap C++ class to Swift
 [Interacting with C++ classes from Swift](http://stackoverflow.com/questions/35229149/interacting-with-c-classes-from-swift)
+
+#### Call swift function from C++
+[Reference](http://tech.rishitnandan.com/posts/102876/call_swift_func_from_c_with_EXC_BAD_ACCESS_)<br>
+ViewController.swift
+```
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        let closure: () -> Void = testfunc;
+        RegisterCallBack(closure)
+    }
+
+    func testfunc(){
+        print("test func in view contriller ");
+    }
+```
+ObjCtoCPlusPlus.mm
+```
+extern "C" {
+    typedef void (^SwiftCallbackFunc)();
+    SwiftCallbackFunc swiftFunc;
+
+    void RegisterCallBack(void (^closure)()){
+        swiftFunc = closure;
+        printf("function pointer 0x%x \n", (void*) swiftFunc);
+        swiftFunc();  //works well
+    }
+}
+```
+MusicAnalyzer.cpp
+```
+void MusicAnalyzer::musicListener (pitch_idx_t detectedIdx, int pitchCounter, Pitch & pitchNode)
+{
+	PitchDictionary pd;
+	if (pitchCounter > 5)
+	{
+		printf ("Detected Note(%s) %d times.\n", pd.indexToPitchName(detectedIdx), pitchCounter);
+		printf ("PitchNode Statistics: %.2lf(%.2lf\%), %.2lf(%.2lf\%), %.2lf(%.2lf\%), %.2lf(%.2lf\%)\n",
+				pitchNode._avgNegativeDeviation, pitchNode.avgNegDeviationPercentage(),
+				pitchNode._avgPositiveDeviation, pitchNode.avgPosDeviationPercentage(),
+				pitchNode._maxNegativeDeviation, pitchNode.maxNegDeviationPercentage(),
+				pitchNode._maxPositiveDeviation, pitchNode.maxPosDeviationPercentage()
+				);
+        
+        typedef void (^SwiftCallbackFunc)();
+        extern SwiftCallbackFunc swiftFunc;
+
+        swiftFunc();
+	}
+}
+```
+
+# Troubleshooting
+#### Build error: "expected unqualified-id"
+In C++ file, I included an ObjectC header. @end will cause this error.
