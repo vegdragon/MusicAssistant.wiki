@@ -11,3 +11,16 @@
 
 #### How to update detected pitch to UI
 [iOS多线程编程之NSOperation和NSOperationQueue的使用](http://blog.csdn.net/totogo2010/article/details/8013316)
+
+#### Call swift functions from C++
+In the main.swift,
+```
+func DataCallback()->Void {
+    println("DataCalback called")
+}
+```
+If you are using Swift 2 on Xcode7, global functions can be automatically converted to C-function pointers, just write it as: 
+```
+RegisterCallBack(DataCallback)
+```
+[Reference](https://forums.developer.apple.com/thread/13653)
