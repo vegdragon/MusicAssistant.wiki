@@ -24,3 +24,6 @@ If you are using Swift 2 on Xcode7, global functions can be automatically conver
 RegisterCallBack(DataCallback)
 ```
 [Reference](https://forums.developer.apple.com/thread/13653)
+
+### Wrap C++ class to Swift
+[Interacting with C++ classes from Swift](http://stackoverflow.com/questions/35229149/interacting-with-c-classes-from-swift)
