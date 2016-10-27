@@ -26,7 +26,7 @@ RegisterCallBack(DataCallback)
 [Reference](https://forums.developer.apple.com/thread/13653)
 
 ### Wrap C++ class to Swift
-[Interacting with C++ classes from Swift](http://stackoverflow.com/questions/35229149/interacting-with-c-classes-from-swift)
+[Interacting with C++ classes from Swift](http://stackoverflow.com/questions/35229149/interacting-with-c-classes-from-swift)<br>
 [C++ and Swift in Xcode Part 1](https://www.ikiapps.com/experiences/2016/01/01/cpp-in-xcode-part-1)
 
 #### Call swift function from C++
