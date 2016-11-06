@@ -79,6 +79,8 @@ void MusicAnalyzer::musicListener (pitch_idx_t detectedIdx, int pitchCounter, Pi
 	}
 }
 ```
+#### How to pass a c++ struct to a Swift struct
+[Pass C struct to Swift](http://stackoverflow.com/questions/31496905/pass-array-of-structs-from-c-to-swift)
 
 # Troubleshooting
 #### Build error: "expected unqualified-id"
