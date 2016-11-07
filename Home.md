@@ -82,6 +82,24 @@ void MusicAnalyzer::musicListener (pitch_idx_t detectedIdx, int pitchCounter, Pi
 #### How to pass a c++ struct to a Swift struct
 [Pass C struct to Swift](http://stackoverflow.com/questions/31496905/pass-array-of-structs-from-c-to-swift)
 
+#### [How to set & get value of pointer in Swift](http://stackoverflow.com/questions/25660299/how-to-set-get-value-of-pointer-swift)
+```
+func work (p: UnsafeMutablePointer<Float>) {
+    if p != nil {
+      p.memory = 10
+    }
+    println(p)
+    println(p.memory)
+  }
+
+var f: Float = 0.0
+var fPointer: UnsafeMutablePointer<Float> = UnsafeMutablePointer.alloc(1)
+
+work(&f)
+work(fPointer)
+fPointer.dealloc(1)
+```
+
 # Troubleshooting
 #### Build error: "expected unqualified-id"
 In C++ file, I included an ObjectC header. @end will cause this error.
