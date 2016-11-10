@@ -99,6 +99,22 @@ work(&f)
 work(fPointer)
 fPointer.dealloc(1)
 ```
+#### Pass a String pointer from C to Swift
+[Ref](http://stackoverflow.com/questions/34119389/swift-pointer-to-pointer-to-const-char-parameter)
+```
+// Function to convert your type - UnsafeMutablePointer<UnsafePointer<Int8>>
+func stringFromYourType(cStringPointer: UnsafeMutablePointer<UnsafePointer<Int8>>) -> String? {
+    guard let string = String.fromCString(cStringPointer.memory) else { return nil }
+    return string
+}
+
+// Create your type
+let swiftString = "I'm a swift string"
+var pointer = swiftString.nulTerminatedUTF8.withUnsafeBufferPointer { UnsafePointer<Int8>($0.baseAddress) }
+
+// Convert it back
+var newSwiftString = stringFromYourType(&pointer) // &pointer is equivalent to (char **)
+```
 
 # Troubleshooting
 #### Build error: "expected unqualified-id"
