@@ -1,3 +1,7 @@
+# Tools
+* [Sonic Visualiser](http://www.sonicvisualiser.org/download.html)<br>
+  Pitch detection & Chord analysis plugins are available.
+
 # iOS Development Q&A
 
 #### Update data from thread to UI
