@@ -123,3 +123,9 @@ var newSwiftString = stringFromYourType(&pointer) // &pointer is equivalent to (
 # Troubleshooting
 #### Build error: "expected unqualified-id"
 In C++ file, I included an ObjectC header. @end will cause this error.
+
+#### Build error: "XXXXXXXX requires a provisioning profile. Select a provisioning profile in the Target Editor. Code signing is required for product type 'Application' in SDK 'iOS 10.0'"
+1. build setting
+2. general
+3. "Automatically manage signing"
+4. Select a team
