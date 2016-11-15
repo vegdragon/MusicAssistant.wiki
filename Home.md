@@ -2,7 +2,9 @@
 * [Sonic Visualiser](http://www.sonicvisualiser.org/download.html)<br>
   Pitch detection & Chord analysis plugins are available.
 
+
 # iOS Development Q&A
+#### [Official Guide](https://developer.apple.com/library/content/documentation/Swift/Conceptual/Swift_Programming_Language/Closures.html#//apple_ref/doc/uid/TP40014097-CH11-ID94)
 
 #### Update data from thread to UI
 [performSelectorOnMainThread vs. dispatch_async](https://blackpixel.com/writing/2013/11/performselectoronmainthread-vs-dispatch-async.html)
